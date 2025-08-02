@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Seni Rupa - Kelas 6</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+    <style>
+        * {
+            font-family: 'Nunito', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a1172 0%, #1a237e 50%, #ffd700 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #4a148c, #7b1fa2);
+            color: white;
+            border-radius: 30px;
+            padding: 12px 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(123, 31, 162, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(123, 31, 162, 0.6);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(45deg, #ff6f00, #ffab00);
+            color: white;
+            border-radius: 30px;
+            padding: 12px 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 171, 0, 0.4);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(255, 171, 0, 0.6);
+        }
+        
+        .menu-item {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .menu-item:hover {
+            transform: scale(1.05);
+            background-color: rgba(255, 255, 255, 1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .menu-item.active {
+            background: linear-gradient(45deg, #4a148c, #7b1fa2);
+            color: white;
+        }
+        
+        .color-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: inline-block;
+            margin: 5px;
+            border: 2px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .texture-box {
+            width: 100px;
+            height: 100px;
+            display: inline-block;
+            margin: 10px;
+            border: 2px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .pattern-box {
+            width: 200px;
+            height: 200px;
+            display: inline-block;
+            margin: 10px;
+            border: 2px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .quiz-option {
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: #7b1fa2;
+            background-color: #f5f0ff;
+        }
+        
+        .quiz-option.selected {
+            border-color: #7b1fa2;
+            background-color: #ede7f6;
+        }
+        
+        .quiz-option.correct {
+            border-color: #4caf50;
+            background-color: #e8f5e9;
+        }
+        
+        .quiz-option.incorrect {
+            border-color: #f44336;
+            background-color: #ffebee;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f44336;
+            border-radius: 50%;
+            animation: fall 3s ease-in infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #7b1fa2;
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f5f0ff;
+        }
+        
+        tr:hover {
+            background-color: #ede7f6;
+        }
+        
+        .pagination-btn {
+            background-color: #e0e0e0;
+            border: none;
+            color: black;
+            padding: 8px 16px;
+            text-decoration: none;
+            margin: 0 4px;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .pagination-btn:hover {
+            background-color: #7b1fa2;
+            color: white;
+        }
+        
+        .pagination-btn.active {
+            background-color: #7b1fa2;
+            color: white;
+        }
+        
+        .pagination-btn:disabled {
+            background-color: #e0e0e0;
+            color: #9e9e9e;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div id="app" class="min-h-screen p-4 md:p-8">
+        <!-- Beranda -->
+        <div id="beranda" class="container mx-auto max-w-6xl">
+            <div class="text-center py-10">
+                <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 animate__animated animate__fadeInDown">Media Pembelajaran Seni Rupa</h1>
+                <h2 class="text-2xl md:text-3xl font-semibold text-yellow-300 mb-8 animate__animated animate__fadeInUp">Kelas 6 Kurikulum Merdeka</h2>
+                
+                <div class="card p-8 md:p-12 max-w-3xl mx-auto">
+                    <h3 class="text-2xl md:text-3xl font-bold text-purple-800 mb-6">Unit 1: Mengenal Unsur dan Prinsip Seni Rupa</h3>
+                    <h4 class="text-xl md:text-2xl font-semibold text-purple-600 mb-8">Sub Unit: Ritme dan Pola</h4>
+                    
+                    <div class="flex flex-wrap justify-center gap-4 mb-10">
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-red-500 animate-pulse"></div>
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-yellow-400 animate-pulse"></div>
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-blue-500 animate-pulse"></div>
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-green-500 animate-pulse"></div>
+                        <div class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-purple-500 animate-pulse"></div>
+                    </div>
+                    
+                    <p class="text-gray-700 text-lg mb-8">
+                        Selamat datang di media pembelajaran interaktif tentang unsur dan prinsip seni rupa. 
+                        Mari belajar tentang ritme, pola, warna, tekstur, dan gelap terang dalam seni rupa!
+                    </p>
+                    
+                    <button id="startButton" class="btn-primary text-lg">Mulai Belajar</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Menu Utama -->
+        <div id="menuUtama" class="container mx-auto max-w-6xl hidden">
+            <div class="flex justify-between items-center mb-8">
+                <h1 class="text-3xl font-bold text-white">Media Pembelajaran Seni Rupa</h1>
+                <button id="backToHomeButton" class="bg-white text-purple-800 px-4 py-2 rounded-lg font-semibold hover:bg-yellow-100 transition">Kembali ke Beranda</button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-8">
+                <div class="menu-item text-center" data-menu="materi">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    <span class="font-semibold">Materi</span>
+                </div>
+                <div class="menu-item text-center" data-menu="quiz">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="font-semibold">Quiz</span>
+                </div>
+                <div class="menu-item text-center" data-menu="peringkat">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    <span class="font-semibold">Peringkat</span>
+                </div>
+                <div class="menu-item text-center" data-menu="rekap">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    <span class="font-semibold">Rekap</span>
+                </div>
+                <div class="menu-item text-center" data-menu="export">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    <span class="font-semibold">Export Excel</span>
+                </div>
+            </div>
+            
+            <!-- Konten Menu -->
+            <div class="card p-6 md:p-8">
+                <!-- Materi -->
+                <div id="materiContent" class="content-section">
+                    <h2 class="text-3xl font-bold text-purple-800 mb-6">Materi Seni Rupa</h2>
+                    
+                    <div class="mb-10">
+                        <h3 class="text-2xl font-bold text-purple-700 mb-4">Prinsip dan Unsur Seni Rupa</h3>
+                        <p class="text-gray-700 mb-4">
+                            <span class="font-bold">Prinsip seni rupa</span> adalah kaidah, aturan atau pedoman dalam berkarya seni rupa. 
+                            Prinsip seni rupa meliputi: kesatuan, keseimbangan, ritme/irama, pusat perhatian, kontras, proporsi dan komposisi/pola.
+                        </p>
+                        <p class="text-gray-700 mb-4">
+                            <span class="font-bold">Unsur-unsur seni rupa</span> adalah unsur-unsur rupa yang dapat dilihat mata secara nyata yang digunakan untuk membuat karya seni.
+                            Unsur-unsur tersebut meliputi: titik, garis, warna, bidang, ruang, bentuk, tekstur dan gelap terang.
+                        </p>
+                    </div>
+                    
+                    <div class="mb-10">
+                        <h3 class="text-2xl font-bold text-purple-700 mb-4">A. Ritme atau Irama</h3>
+                        <p class="text-gray-700 mb-4">
+                            Ritme atau irama adalah pengulangan secara terus menerus dan teratur dari satu unsur atau beberapa unsur.
+                        </p>
+                        
+                        <div class="flex flex-wrap justify-center gap-6 my-6">
+                            <div class="pattern-box bg-white p-4">
+                                <h4 class="text-center font-bold mb-2">Ritme Dua Unsur</h4>
+                                <div class="flex flex-wrap justify-center">
+                                    <div class="w-12 h-12 bg-purple-600 m-1"></div>
+                                    <div class="w-12 h-12 bg-yellow-400 m-1"></div>
+                                    <div class="w-12 h-12 bg-purple-600 m-1"></div>
+                                    <div class="w-12 h-12 bg-yellow-400 m-1"></div>
+                                    <div class="w-12 h-12 bg-purple-600 m-1"></div>
+                                    <div class="w-12 h-12 bg-yellow-400 m-1"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="pattern-box bg-white p-4">
+                                <h4 class="text-center font-bold mb-2">Pola Dua Unsur</h4>
+                                <div class="grid grid-cols-3 gap-1">
+                                    <div class="w-12 h-12 bg-red-500"></div>
+                                    <div class="w-12 h-12 bg-blue-500"></div>
+                                    <div class="w-12 h-12 bg-red-500"></div>
+                                    <div class="w-12 h-12 bg-blue-500"></div>
+                                    <div class="w-12 h-12 bg-red-500"></div>
+                                    <div class="w-12 h-12 bg-blue-500"></div>
+                                    <div class="w-12 h-12 bg-red-500"></div>
+                                    <div class="w-12 h-12 bg-blue-500"></div>
+                                    <div class="w-12 h-12 bg-red-500"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-10">
+                        <h3 class="text-2xl font-bold text-purple-700 mb-4">B. Pola</h3>
+                        <p class="text-gray-700 mb-4">
+                            Pola diartikan sebagai susunan unsur-unsur rupa yang terasa utuh, jelas dan menarik. 
+                            Berdasarkan penataannya pola terdiri atas:
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
+                            <div class="card p-4">
+                                <h4 class="text-center font-bold mb-2">Simetri</h4>
+                                <p class="text-sm text-gray-600 mb-2">Kanan kiri atau atas bawah sama</p>
+                                <div class="flex justify-center">
+                                    <div class="pattern-box bg-white p-2">
+                                        <div class="grid grid-cols-2 gap-1">
+                                            <div class="w-20 h-20 bg-purple-500"></div>
+                                            <div class="w-20 h-20 bg-purple-500"></div>
+                                            <div class="w-20 h-20 bg-blue-500"></div>
+                                            <div class="w-20 h-20 bg-blue-500"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card p-4">
+                                <h4 class="text-center font-bold mb-2">Asimetri</h4>
+                                <p class="text-sm text-gray-600 mb-2">Kanan kiri atas bawah tidak sama</p>
+                                <div class="flex justify-center">
+                                    <div class="pattern-box bg-white p-2">
+                                        <div class="grid grid-cols-2 gap-1">
+                                            <div class="w-20 h-20 bg-red-500"></div>
+                                            <div class="w-20 h-20 bg-yellow-500"></div>
+                                            <div class="w-20 h-20 bg-green-500"></div>
+                                            <div class="w-20 h-20 bg-blue-500"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card p-4">
+                                <h4 class="text-center font-bold mb-2">Informal</h4>
+                                <p class="text-sm text-gray-600 mb-2">Penataan bebas</p>
+                                <div class="flex justify-center">
+                                    <div class="pattern-box bg-white p-2">
+                                        <div class="relative h-40">
+                                            <div class="absolute top-2 left-5 w-12 h-12 bg-purple-500"></div>
+                                            <div class="absolute top-10 left-20 w-16 h-16 bg-blue-500"></div>
+                                            <div class="absolute bottom-5 left-10 w-14 h-14 bg-green-500"></div>
+                                            <div class="absolute bottom-15 right-5 w-10 h-10 bg-yellow-500"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-10">
+                        <h3 class="text-2xl font-bold text-purple-700 mb-4">C. Warna</h3>
+                        <p class="text-gray-700 mb-4">
+                            Warna adalah pantulan cahaya terhadap benda yang memiliki pigmen (unsur warna) tertentu. 
+                            Sebuah benda berwarna merah karena benda tersebut bersifat pigmen yang memantulkan warna merah dan menyerap warna gelombang lainnya. 
+                            Benda hitam tidak memantulkan warna apapun karena menyerap semua warna pelangi atau semua panjang gelombang.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
+                            <div class="card p-4">
+                                <h4 class="text-center font-bold mb-2">Warna Primer</h4>
+                                <p class="text-sm text-gray-600 mb-2">Warna pokok atau warna asli yang tidak bisa dibuat dari warna lainnya</p>
+                                <div class="flex justify-center gap-4 mt-4">
+                                    <div class="color-circle bg-red-600" title="Merah"></div>
+                                    <div class="color-circle bg-yellow-400" title="Kuning"></div>
+                                    <div class="color-circle bg-blue-600" title="Biru"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="card p-4">
+                                <h4 class="text-center font-bold mb-2">Warna Sekunder</h4>
+                                <p class="text-sm text-gray-600 mb-2">Warna yang dibuat dengan campuran dua warna primer</p>
+                                <div class="flex justify-center gap-4 mt-4">
+                                    <div class="color-circle bg-orange-500" title="Oranye (Merah + Kuning)"></div>
+                                    <div class="color-circle bg-green-500" title="Hijau (Kuning + Biru)"></div>
+                                    <div class="color-circle bg-purple-600" title="Ungu (Biru + Merah)"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="card p-4">
+                                <h4 class="text-center font-bold mb-2">Warna Tersier</h4>
+                                <p class="text-sm text-gray-600 mb-2">Warna yang dibuat dengan campuran warna sekunder dan primer</p>
+                                <div class="flex flex-wrap justify-center gap-2 mt-4">
+                                    <div class="color-circle bg-red-400" title="Oranye Kemerahan"></div>
+                                    <div class="color-circle bg-purple-400" title="Ungu Kemerahan"></div>
+                                    <div class="color-circle bg-yellow-500" title="Oranye Kekuningan"></div>
+                                    <div class="color-circle bg-green-300" title="Hijau Kekuningan"></div>
+                                    <div class="color-circle bg-blue-400" title="Hijau Kebiruan"></div>
+                                    <div class="color-circle bg-indigo-400" title="Ungu Kebiruan"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-10">
+                        <h3 class="text-2xl font-bold text-purple-700 mb-4">D. Tekstur</h3>
+                        <p class="text-gray-700 mb-4">
+                            Tekstur adalah sifat, kualitas, dan nilai raba permukaan suatu benda. Ada yang terasa halus, licin, kasar, berkerut, bergelombang, bergerigi dan lainnya.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+                            <div class="card p-4">
+                                <h4 class="text-center font-bold mb-2">Tekstur Nyata</h4>
+                                <p class="text-sm text-gray-600 mb-2">Nilai raba sebuah permukaan sama dengan saat kalian merabanya</p>
+                                <div class="flex justify-center mt-4">
+                                    <div class="texture-box" style="background: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\"><rect width=\"100\" height=\"100\" fill=\"%23f0f0f0\"/><path d=\"M0 10 L100 10 M0 30 L100 30 M0 50 L100 50 M0 70 L100 70 M0 90 L100 90\" stroke=\"%23ccc\" stroke-width=\"5\"/></svg>')"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="card p-4">
+                                <h4 class="text-center font-bold mb-2">Tekstur Semu</h4>
+                                <p class="text-sm text-gray-600 mb-2">Jika kamu melihat ada permukaan benda kasar namun setelah kamu raba terasa halus</p>
+                                <div class="flex justify-center mt-4">
+                                    <div class="texture-box" style="background: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"100\" height=\"100\"><defs><linearGradient id=\"grad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" style=\"stop-color:%23f0f0f0;stop-opacity:1\" /><stop offset=\"100%\" style=\"stop-color:%23a0a0a0;stop-opacity:1\" /></linearGradient></defs><rect width=\"100\" height=\"100\" fill=\"url(%23grad)\"/></svg>')"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-10">
+                        <h3 class="text-2xl font-bold text-purple-700 mb-4">E. Gelap Terang</h3>
+                        <p class="text-gray-700 mb-4">
+                            Gelap terang merupakan unsur terpenting dalam membuat tampilan suatu benda agar terlihat 3 dimensi.
+                        </p>
+                        
+                        <div class="flex justify-center my-6">
+                            <div class="card p-4">
+                                <h4 class="text-center font-bold mb-4">Contoh Gelap Terang</h4>
+                                <div class="flex justify-center">
+                                    <svg width="200" height="200" viewBox="0 0 200 200">
+                                        <defs>
+                                            <radialGradient id="sphereGradient" cx="0.35" cy="0.35" r="0.8">
+                                                <stop offset="0%" stop-color="#ffffff"/>
+                                                <stop offset="100%" stop-color="#404040"/>
+                                            </radialGradient>
+                                        </defs>
+                                        <circle cx="100" cy="100" r="80" fill="url(#sphereGradient)"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quiz -->
+                <div id="quizContent" class="content-section hidden">
+                    <div id="quizIntro">
+                        <h2 class="text-3xl font-bold text-purple-800 mb-6">Quiz Seni Rupa</h2>
+                        <p class="text-gray-700 mb-6">
+                            Sebelum memulai quiz, silakan masukkan data diri Anda:
+                        </p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <div>
+                                <label for="namaSekolah" class="block text-gray-700 font-semibold mb-2">Nama Sekolah</label>
+                                <input type="text" id="namaSekolah" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600" placeholder="Masukkan nama sekolah">
+                            </div>
+                            <div>
+                                <label for="namaSiswa" class="block text-gray-700 font-semibold mb-2">Nama Siswa</label>
+                                <input type="text" id="namaSiswa" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600" placeholder="Masukkan nama siswa">
+                            </div>
+                        </div>
+                        
+                        <button id="startQuizButton" class="btn-primary">Mulai Quiz</button>
+                    </div>
+                    
+                    <div id="quizQuestions" class="hidden">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-3xl font-bold text-purple-800">Quiz Seni Rupa</h2>
+                            <div class="text-lg font-semibold">
+                                Soal: <span id="currentQuestion">1</span>/<span id="totalQuestions">10</span>
+                            </div>
+                        </div>
+                        
+                        <div id="questionContainer" class="mb-8">
+                            <!-- Questions will be inserted here -->
+                        </div>
+                        
+                        <div class="flex justify-between">
+                            <button id="prevQuestionButton" class="btn-secondary opacity-50 cursor-not-allowed" disabled>Sebelumnya</button>
+                            <button id="nextQuestionButton" class="btn-primary">Selanjutnya</button>
+                        </div>
+                    </div>
+                    
+                    <div id="quizResult" class="hidden text-center">
+                        <h2 class="text-3xl font-bold text-purple-800 mb-6">Hasil Quiz</h2>
+                        
+                        <div class="card p-8 max-w-md mx-auto mb-8">
+                            <div class="text-6xl font-bold text-purple-800 mb-4"><span id="scoreValue">0</span>/100</div>
+                            <p class="text-xl text-gray-700 mb-2">Jawaban Benar: <span id="correctAnswers">0</span>/<span id="totalAnswers">10</span></p>
+                            <div id="resultMessage" class="text-lg font-semibold mb-6"></div>
+                            
+                            <div class="mb-6">
+                                <canvas id="resultChart" width="300" height="300"></canvas>
+                            </div>
+                        </div>
+                        
+                        <button id="seeAnswersButton" class="btn-secondary mr-4">Lihat Jawaban</button>
+                        <button id="retakeQuizButton" class="btn-primary">Ulangi Quiz</button>
+                    </div>
+                    
+                    <div id="quizAnswers" class="hidden">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-3xl font-bold text-purple-800">Pembahasan Quiz</h2>
+                            <button id="backToResultButton" class="bg-purple-600 text-white px-4 py-2 rounded-lg">Kembali ke Hasil</button>
+                        </div>
+                        
+                        <div id="answersContainer" class="space-y-8">
+                            <!-- Answers will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Peringkat -->
+                <div id="peringkatContent" class="content-section hidden">
+                    <h2 class="text-3xl font-bold text-purple-800 mb-6">Peringkat Siswa</h2>
+                    
+                    <div class="mb-6">
+                        <label for="filterSekolahPeringkat" class="block text-gray-700 font-semibold mb-2">Filter Sekolah</label>
+                        <select id="filterSekolahPeringkat" class="w-full md:w-1/2 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                            <option value="semua">Semua Sekolah</option>
+                            <!-- School options will be added dynamically -->
+                        </select>
+                    </div>
+                    
+                    <div class="card p-6 mb-8">
+                        <div class="flex justify-center mb-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+                                <div class="text-center">
+                                    <div class="relative inline-block">
+                                        <svg class="w-20 h-20 text-yellow-500" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        <div class="absolute inset-0 flex items-center justify-center text-white font-bold text-xl">2</div>
+                                    </div>
+                                    <h3 id="rank2Name" class="text-lg font-semibold mt-2">-</h3>
+                                    <p id="rank2School" class="text-sm text-gray-600">-</p>
+                                    <p id="rank2Score" class="text-lg font-bold text-purple-700">-</p>
+                                </div>
+                                
+                                <div class="text-center">
+                                    <div class="relative inline-block">
+                                        <svg class="w-24 h-24 text-yellow-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        <div class="absolute inset-0 flex items-center justify-center text-white font-bold text-2xl">1</div>
+                                    </div>
+                                    <h3 id="rank1Name" class="text-xl font-semibold mt-2">-</h3>
+                                    <p id="rank1School" class="text-sm text-gray-600">-</p>
+                                    <p id="rank1Score" class="text-xl font-bold text-purple-700">-</p>
+                                </div>
+                                
+                                <div class="text-center">
+                                    <div class="relative inline-block">
+                                        <svg class="w-16 h-16 text-yellow-600" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                                        </svg>
+                                        <div class="absolute inset-0 flex items-center justify-center text-white font-bold text-lg">3</div>
+                                    </div>
+                                    <h3 id="rank3Name" class="text-lg font-semibold mt-2">-</h3>
+                                    <p id="rank3School" class="text-sm text-gray-600">-</p>
+                                    <p id="rank3Score" class="text-lg font-bold text-purple-700">-</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="w-full">
+                                <thead>
+                                    <tr>
+                                        <th class="w-16">Rank</th>
+                                        <th>Nama Siswa</th>
+                                        <th>Sekolah</th>
+                                        <th class="w-24">Nilai</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="peringkatTableBody">
+                                    <tr>
+                                        <td colspan="4" class="text-center py-8 text-gray-500">Belum ada data peringkat. Silakan selesaikan quiz terlebih dahulu.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Rekap -->
+                <div id="rekapContent" class="content-section hidden">
+                    <h2 class="text-3xl font-bold text-purple-800 mb-6">Rekap Nilai</h2>
+                    
+                    <div class="mb-6">
+                        <label for="filterSekolahRekap" class="block text-gray-700 font-semibold mb-2">Filter Sekolah</label>
+                        <select id="filterSekolahRekap" class="w-full md:w-1/2 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                            <option value="semua">Semua Sekolah</option>
+                            <!-- School options will be added dynamically -->
+                        </select>
+                    </div>
+                    
+                    <div class="card p-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <div class="bg-purple-100 p-4 rounded-lg">
+                                <h3 class="text-lg font-semibold text-purple-800 mb-2">Total Peserta</h3>
+                                <p id="totalPeserta" class="text-3xl font-bold text-purple-700">0</p>
+                            </div>
+                            <div class="bg-green-100 p-4 rounded-lg">
+                                <h3 class="text-lg font-semibold text-green-800 mb-2">Nilai Rata-rata</h3>
+                                <p id="nilaiRataRata" class="text-3xl font-bold text-green-700">0</p>
+                            </div>
+                            <div class="bg-blue-100 p-4 rounded-lg">
+                                <h3 class="text-lg font-semibold text-blue-800 mb-2">Nilai Tertinggi</h3>
+                                <p id="nilaiTertinggi" class="text-3xl font-bold text-blue-700">0</p>
+                            </div>
+                            <div class="bg-yellow-100 p-4 rounded-lg">
+                                <h3 class="text-lg font-semibold text-yellow-800 mb-2">Nilai Terendah</h3>
+                                <p id="nilaiTerendah" class="text-3xl font-bold text-yellow-700">0</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-8">
+                            <canvas id="rekapChart" height="300"></canvas>
+                        </div>
+                        
+                        <div class="table-container">
+                            <table class="w-full">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Nama Siswa</th>
+                                        <th>Sekolah</th>
+                                        <th>Nilai</th>
+                                        <th>Tanggal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="rekapTableBody">
+                                    <tr>
+                                        <td colspan="5" class="text-center py-8 text-gray-500">Belum ada data rekap. Silakan selesaikan quiz terlebih dahulu.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="flex justify-center mt-6">
+                            <div id="rekapPagination" class="flex space-x-2">
+                                <!-- Pagination will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Export Excel -->
+                <div id="exportContent" class="content-section hidden">
+                    <h2 class="text-3xl font-bold text-purple-800 mb-6">Export Data ke Excel</h2>
+                    
+                    <div class="card p-6">
+                        <div class="mb-6">
+                            <label for="filterSekolahExport" class="block text-gray-700 font-semibold mb-2">Filter Sekolah</label>
+                            <select id="filterSekolahExport" class="w-full md:w-1/2 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-600">
+                                <option value="semua">Semua Sekolah</option>
+                                <!-- School options will be added dynamically -->
+                            </select>
+                        </div>
+                        
+                        <div class="table-container mb-6">
+                            <table class="w-full">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Nama Siswa</th>
+                                        <th>Sekolah</th>
+                                        <th>Nilai</th>
+                                        <th>Tanggal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="exportTableBody">
+                                    <tr>
+                                        <td colspan="5" class="text-center py-8 text-gray-500">Belum ada data untuk diekspor. Silakan selesaikan quiz terlebih dahulu.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <button id="exportExcelButton" class="btn-primary flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                            Download Excel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let quizData = {
+            questions: [
+                {
+                    question: "Apa yang dimaksud dengan prinsip seni rupa?",
+                    options: [
+                        "Unsur-unsur yang dapat dilihat mata secara nyata",
+                        "Kaidah, aturan atau pedoman dalam berkarya seni rupa",
+                        "Teknik menggambar yang digunakan seniman",
+                        "Alat dan bahan yang digunakan dalam berkarya seni"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Berikut ini yang termasuk unsur-unsur seni rupa adalah...",
+                    options: [
+                        "Kesatuan, keseimbangan, ritme, dan proporsi",
+                        "Titik, garis, warna, dan tekstur",
+                        "Simetri, asimetri, dan informal",
+                        "Primer, sekunder, dan tersier"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Apa yang dimaksud dengan ritme atau irama dalam seni rupa?",
+                    options: [
+                        "Susunan unsur-unsur rupa yang terasa utuh, jelas dan menarik",
+                        "Pengulangan secara terus menerus dan teratur dari satu unsur atau beberapa unsur",
+                        "Sifat, kualitas, dan nilai raba permukaan suatu benda",
+                        "Pantulan cahaya terhadap benda yang memiliki pigmen tertentu"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Pola yang memiliki bentuk kanan kiri atau atas bawah sama disebut...",
+                    options: [
+                        "Asimetri",
+                        "Informal",
+                        "Simetri",
+                        "Radial"
+                    ],
+                    answer: 2
+                },
+                {
+                    question: "Warna yang tidak bisa dibuat berdasarkan warna lainnya disebut...",
+                    options: [
+                        "Warna primer",
+                        "Warna sekunder",
+                        "Warna tersier",
+                        "Warna netral"
+                    ],
+                    answer: 0
+                },
+                {
+                    question: "Warna sekunder adalah...",
+                    options: [
+                        "Warna pokok atau warna asli",
+                        "Warna yang dibuat dengan campuran antara dua warna primer",
+                        "Warna yang dibuat dengan campuran warna sekunder dan primer",
+                        "Warna yang tidak memiliki pigmen"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Contoh warna primer adalah...",
+                    options: [
+                        "Merah, kuning, hijau",
+                        "Kuning, hijau, ungu",
+                        "Merah, kuning, biru",
+                        "Oranye, hijau, ungu"
+                    ],
+                    answer: 2
+                },
+                {
+                    question: "Warna oranye merupakan hasil pencampuran dari warna...",
+                    options: [
+                        "Merah dan biru",
+                        "Kuning dan biru",
+                        "Merah dan kuning",
+                        "Kuning dan hijau"
+                    ],
+                    answer: 2
+                },
+                {
+                    question: "Apa yang dimaksud dengan tekstur dalam seni rupa?",
+                    options: [
+                        "Pantulan cahaya terhadap benda",
+                        "Sifat, kualitas, dan nilai raba permukaan suatu benda",
+                        "Pengulangan secara terus menerus dan teratur",
+                        "Susunan unsur-unsur rupa yang terasa utuh"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Tekstur yang nilai rabanya sama dengan saat kita melihatnya disebut...",
+                    options: [
+                        "Tekstur semu",
+                        "Tekstur nyata",
+                        "Tekstur halus",
+                        "Tekstur kasar"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Unsur terpenting dalam membuat tampilan suatu benda agar terlihat 3 dimensi adalah...",
+                    options: [
+                        "Warna",
+                        "Tekstur",
+                        "Gelap terang",
+                        "Garis"
+                    ],
+                    answer: 2
+                },
+                {
+                    question: "Mengapa benda berwarna hitam tidak memantulkan warna apapun?",
+                    options: [
+                        "Karena benda hitam memantulkan semua warna",
+                        "Karena benda hitam menyerap semua warna pelangi",
+                        "Karena benda hitam tidak memiliki pigmen",
+                        "Karena benda hitam hanya memantulkan warna hitam"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Warna tersier adalah...",
+                    options: [
+                        "Warna pokok atau warna asli",
+                        "Warna yang dibuat dengan campuran antara dua warna primer",
+                        "Warna yang dibuat dengan campuran warna sekunder dan primer",
+                        "Warna yang tidak memiliki pigmen"
+                    ],
+                    answer: 2
+                },
+                {
+                    question: "Contoh warna sekunder adalah...",
+                    options: [
+                        "Merah, kuning, biru",
+                        "Oranye, hijau, ungu",
+                        "Merah kekuningan, biru kehijauan",
+                        "Hitam, putih, abu-abu"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Penataan pola yang bebas disebut...",
+                    options: [
+                        "Simetri",
+                        "Asimetri",
+                        "Informal",
+                        "Formal"
+                    ],
+                    answer: 2
+                },
+                {
+                    question: "Prinsip seni rupa meliputi...",
+                    options: [
+                        "Titik, garis, warna, bidang",
+                        "Kesatuan, keseimbangan, ritme, pusat perhatian",
+                        "Primer, sekunder, tersier",
+                        "Simetri, asimetri, informal"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Jika kamu melihat permukaan benda kasar namun setelah diraba terasa halus, tekstur tersebut disebut...",
+                    options: [
+                        "Tekstur nyata",
+                        "Tekstur semu",
+                        "Tekstur halus",
+                        "Tekstur kasar"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Warna hijau merupakan hasil pencampuran dari warna...",
+                    options: [
+                        "Merah dan biru",
+                        "Kuning dan biru",
+                        "Merah dan kuning",
+                        "Biru dan ungu"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Pola yang memiliki bentuk kanan kiri atau atas bawah tidak sama disebut...",
+                    options: [
+                        "Simetri",
+                        "Asimetri",
+                        "Informal",
+                        "Radial"
+                    ],
+                    answer: 1
+                },
+                {
+                    question: "Warna ungu merupakan hasil pencampuran dari warna...",
+                    options: [
+                        "Merah dan biru",
+                        "Kuning dan biru",
+                        "Merah dan kuning",
+                        "Biru dan hijau"
+                    ],
+                    answer: 0
+                }
+            ],
+            selectedQuestions: [],
+            userAnswers: [],
+            currentQuestionIndex: 0,
+            score: 0
+        };
+        
+        let userData = [];
+        let schools = [];
+        
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Event listeners for navigation
+            document.getElementById('startButton').addEventListener('click', showMainMenu);
+            document.getElementById('backToHomeButton').addEventListener('click', showBeranda);
+            
+            // Event listeners for menu items
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const menuId = this.getAttribute('data-menu');
+                    showContent(menuId);
+                    
+                    // Update active menu
+                    document.querySelectorAll('.menu-item').forEach(mi => mi.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Quiz event listeners
+            document.getElementById('startQuizButton').addEventListener('click', startQuiz);
+            document.getElementById('prevQuestionButton').addEventListener('click', showPreviousQuestion);
+            document.getElementById('nextQuestionButton').addEventListener('click', showNextQuestion);
+            document.getElementById('seeAnswersButton').addEventListener('click', showQuizAnswers);
+            document.getElementById('backToResultButton').addEventListener('click', showQuizResult);
+            document.getElementById('retakeQuizButton').addEventListener('click', function() {
+                document.getElementById('quizResult').classList.add('hidden');
+                document.getElementById('quizIntro').classList.remove('hidden');
+            });
+            
+            // Export event listener
+            document.getElementById('exportExcelButton').addEventListener('click', exportToExcel);
+            
+            // Filter event listeners
+            document.getElementById('filterSekolahPeringkat').addEventListener('change', updatePeringkat);
+            document.getElementById('filterSekolahRekap').addEventListener('change', updateRekap);
+            document.getElementById('filterSekolahExport').addEventListener('change', updateExport);
+            
+            // Initialize charts
+            initializeCharts();
+        });
+        
+        // Navigation functions
+        function showBeranda() {
+            document.getElementById('beranda').classList.remove('hidden');
+            document.getElementById('menuUtama').classList.add('hidden');
+        }
+        
+        function showMainMenu() {
+            document.getElementById('beranda').classList.add('hidden');
+            document.getElementById('menuUtama').classList.remove('hidden');
+            showContent('materi');
+            document.querySelector('[data-menu="materi"]').classList.add('active');
+        }
+        
+        function showContent(contentId) {
+            // Hide all content sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show the selected content
+            document.getElementById(contentId + 'Content').classList.remove('hidden');
+        }
+        
+        // Initialize charts
+        function initializeCharts() {
+            // Initialize result chart
+            const resultCtx = document.getElementById('resultChart').getContext('2d');
+            new Chart(resultCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Benar', 'Salah'],
+                    datasets: [{
+                        data: [0, 10],
+                        backgroundColor: ['#4CAF50', '#F44336'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+            
+            // Initialize rekap chart
+            const rekapCtx = document.getElementById('rekapChart').getContext('2d');
+            window.rekapChartInstance = new Chart(rekapCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['0-20', '21-40', '41-60', '61-80', '81-100'],
+                    datasets: [{
+                        label: 'Jumlah Siswa',
+                        data: [0, 0, 0, 0, 0],
+                        backgroundColor: [
+                            '#f44336',
+                            '#ff9800',
+                            '#ffeb3b',
+                            '#4caf50',
+                            '#7b1fa2'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Distribusi Nilai Siswa',
+                            font: {
+                                size: 16
+                            }
+                        },
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+        
+        // Quiz functions
+        function startQuiz() {
+            const namaSekolah = document.getElementById('namaSekolah').value.trim();
+            const namaSiswa = document.getElementById('namaSiswa').value.trim();
+            
+            if (!namaSekolah || !namaSiswa) {
+                alert('Silakan masukkan nama sekolah dan nama siswa terlebih dahulu.');
+                return;
+            }
+            
+            // Select 10 random questions
+            quizData.selectedQuestions = getRandomQuestions(quizData.questions, 10);
+            quizData.userAnswers = Array(quizData.selectedQuestions.length).fill(null);
+            quizData.currentQuestionIndex = 0;
+            
+            document.getElementById('quizIntro').classList.add('hidden');
+            document.getElementById('quizQuestions').classList.remove('hidden');
+            document.getElementById('totalQuestions').textContent = quizData.selectedQuestions.length;
+            
+            showQuestion(0);
+        }
+        
+        function getRandomQuestions(questions, count) {
+            const shuffled = [...questions].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+        
+        function showQuestion(index) {
+            const question = quizData.selectedQuestions[index];
+            const questionContainer = document.getElementById('questionContainer');
+            const currentQuestionElement = document.getElementById('currentQuestion');
+            
+            currentQuestionElement.textContent = index + 1;
+            
+            // Shuffle options
+            const shuffledOptions = [...question.options].map((option, i) => ({
+                text: option,
+                originalIndex: i
+            })).sort(() => 0.5 - Math.random());
+            
+            let questionHTML = `
+                <div class="mb-6">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">${index + 1}. ${question.question}</h3>
+                    <div class="space-y-3">
+            `;
+            
+            shuffledOptions.forEach((option, i) => {
+                const isSelected = quizData.userAnswers[index] === option.originalIndex;
+                questionHTML += `
+                    <div class="quiz-option ${isSelected ? 'selected' : ''}" data-index="${option.originalIndex}">
+                        <div class="flex items-center">
+                            <div class="w-6 h-6 rounded-full border-2 border-purple-600 flex items-center justify-center mr-3">
+                                <div class="w-3 h-3 rounded-full ${isSelected ? 'bg-purple-600' : ''}"></div>
+                            </div>
+                            <span>${option.text}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            questionHTML += `
+                    </div>
+                </div>
+            `;
+            
+            questionContainer.innerHTML = questionHTML;
+            
+            // Add event listeners to options
+            document.querySelectorAll('.quiz-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const optionIndex = parseInt(this.getAttribute('data-index'));
+                    quizData.userAnswers[index] = optionIndex;
+                    
+                    // Update UI
+                    document.querySelectorAll('.quiz-option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Update navigation buttons
+            document.getElementById('prevQuestionButton').disabled = index === 0;
+            document.getElementById('prevQuestionButton').classList.toggle('opacity-50', index === 0);
+            document.getElementById('prevQuestionButton').classList.toggle('cursor-not-allowed', index === 0);
+            
+            const isLastQuestion = index === quizData.selectedQuestions.length - 1;
+            document.getElementById('nextQuestionButton').textContent = isLastQuestion ? 'Selesai' : 'Selanjutnya';
+        }
+        
+        function showPreviousQuestion() {
+            if (quizData.currentQuestionIndex > 0) {
+                quizData.currentQuestionIndex--;
+                showQuestion(quizData.currentQuestionIndex);
+            }
+        }
+        
+        function showNextQuestion() {
+            if (quizData.currentQuestionIndex < quizData.selectedQuestions.length - 1) {
+                quizData.currentQuestionIndex++;
+                showQuestion(quizData.currentQuestionIndex);
+            } else {
+                finishQuiz();
+            }
+        }
+        
+        function finishQuiz() {
+            // Calculate score
+            let correctCount = 0;
+            quizData.selectedQuestions.forEach((question, index) => {
+                if (quizData.userAnswers[index] === question.answer) {
+                    correctCount++;
+                }
+            });
+            
+            const score = Math.round((correctCount / quizData.selectedQuestions.length) * 100);
+            quizData.score = score;
+            
+            // Save user data
+            const namaSekolah = document.getElementById('namaSekolah').value.trim();
+            const namaSiswa = document.getElementById('namaSiswa').value.trim();
+            const date = new Date();
+            const formattedDate = `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()}`;
+            
+            const newUser = {
+                id: userData.length + 1,
+                name: namaSiswa,
+                school: namaSekolah,
+                score: score,
+                date: formattedDate
+            };
+            
+            userData.push(newUser);
+            
+            // Add school to schools array if not exists
+            if (!schools.includes(namaSekolah)) {
+                schools.push(namaSekolah);
+                updateSchoolFilters();
+            }
+            
+            // Show result
+            document.getElementById('quizQuestions').classList.add('hidden');
+            document.getElementById('quizResult').classList.remove('hidden');
+            
+            document.getElementById('scoreValue').textContent = score;
+            document.getElementById('correctAnswers').textContent = correctCount;
+            document.getElementById('totalAnswers').textContent = quizData.selectedQuestions.length;
+            
+            // Set result message
+            let resultMessage = '';
+            if (score >= 90) {
+                resultMessage = 'Luar biasa! Kamu menguasai materi dengan sangat baik!';
+            } else if (score >= 75) {
+                resultMessage = 'Bagus! Kamu memahami sebagian besar materi!';
+            } else if (score >= 60) {
+                resultMessage = 'Cukup baik. Teruslah belajar!';
+            } else {
+                resultMessage = 'Jangan menyerah! Coba pelajari lagi materinya.';
+            }
+            
+            document.getElementById('resultMessage').textContent = resultMessage;
+            
+            // Create chart
+            const ctx = document.getElementById('resultChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Benar', 'Salah'],
+                    datasets: [{
+                        data: [correctCount, quizData.selectedQuestions.length - correctCount],
+                        backgroundColor: ['#4CAF50', '#F44336'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+            
+            // Create confetti effect
+            if (score >= 70) {
+                createConfetti();
+            }
+            
+            // Update other sections
+            updatePeringkat();
+            updateRekap();
+            updateExport();
+        }
+        
+        function showQuizAnswers() {
+            document.getElementById('quizResult').classList.add('hidden');
+            document.getElementById('quizAnswers').classList.remove('hidden');
+            
+            const answersContainer = document.getElementById('answersContainer');
+            let answersHTML = '';
+            
+            quizData.selectedQuestions.forEach((question, index) => {
+                const userAnswer = quizData.userAnswers[index];
+                const isCorrect = userAnswer === question.answer;
+                
+                answersHTML += `
+                    <div class="card p-4">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-2">${index + 1}. ${question.question}</h3>
+                        <div class="space-y-2 mb-4">
+                `;
+                
+                question.options.forEach((option, i) => {
+                    let optionClass = '';
+                    if (i === question.answer) {
+                        optionClass = 'correct';
+                    } else if (i === userAnswer && userAnswer !== question.answer) {
+                        optionClass = 'incorrect';
+                    }
+                    
+                    answersHTML += `
+                        <div class="quiz-option ${optionClass}">
+                            <div class="flex items-center">
+                                <div class="w-6 h-6 rounded-full border-2 ${i === question.answer ? 'border-green-600' : i === userAnswer ? 'border-red-600' : 'border-gray-300'} flex items-center justify-center mr-3">
+                                    ${i === question.answer ? '<svg class="w-4 h-4 text-green-600" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>' : i === userAnswer ? '<div class="w-3 h-3 rounded-full bg-red-600"></div>' : ''}
+                                </div>
+                                <span>${option}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                answersHTML += `
+                        </div>
+                        <div class="text-sm ${isCorrect ? 'text-green-600' : 'text-red-600'} font-semibold">
+                            ${isCorrect ? 'Jawaban benar!' : 'Jawaban salah. Jawaban yang benar adalah: ' + question.options[question.answer]}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            answersContainer.innerHTML = answersHTML;
+        }
+        
+        function showQuizResult() {
+            document.getElementById('quizAnswers').classList.add('hidden');
+            document.getElementById('quizResult').classList.remove('hidden');
+        }
+        
+        // Update school filters
+        function updateSchoolFilters() {
+            const filterElements = [
+                document.getElementById('filterSekolahPeringkat'),
+                document.getElementById('filterSekolahRekap'),
+                document.getElementById('filterSekolahExport')
+            ];
+            
+            filterElements.forEach(element => {
+                // Clear existing options except the first one
+                while (element.options.length > 1) {
+                    element.remove(1);
+                }
+                
+                // Add school options
+                schools.sort().forEach(school => {
+                    const option = document.createElement('option');
+                    option.value = school;
+                    option.textContent = school;
+                    element.appendChild(option);
+                });
+            });
+        }
+        
+        // Peringkat functions
+        function updatePeringkat() {
+            const filterValue = document.getElementById('filterSekolahPeringkat').value;
+            let filteredData = userData;
+            
+            if (filterValue !== 'semua') {
+                filteredData = userData.filter(user => user.school === filterValue);
+            }
+            
+            // Sort by score (descending)
+            filteredData = [...filteredData].sort((a, b) => b.score - a.score);
+            
+            // Update top 3
+            const topUsers = filteredData.slice(0, 3);
+            for (let i = 0; i < 3; i++) {
+                const user = topUsers[i] || { name: '-', school: '-', score: '-' };
+                document.getElementById(`rank${i+1}Name`).textContent = user.name;
+                document.getElementById(`rank${i+1}School`).textContent = user.school;
+                document.getElementById(`rank${i+1}Score`).textContent = user.score !== '-' ? `${user.score}/100` : '-';
+            }
+            
+            // Update table
+            const tableBody = document.getElementById('peringkatTableBody');
+            
+            if (filteredData.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="text-center py-8 text-gray-500">Belum ada data peringkat. Silakan selesaikan quiz terlebih dahulu.</td>
+                    </tr>
+                `;
+            } else {
+                tableBody.innerHTML = '';
+                filteredData.forEach((user, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td class="font-bold">${index + 1}</td>
+                        <td>${user.name}</td>
+                        <td>${user.school}</td>
+                        <td class="font-bold">${user.score}/100</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            }
+        }
+        
+        // Rekap functions
+        function updateRekap() {
+            const filterValue = document.getElementById('filterSekolahRekap').value;
+            let filteredData = userData;
+            
+            if (filterValue !== 'semua') {
+                filteredData = userData.filter(user => user.school === filterValue);
+            }
+            
+            // Calculate statistics
+            document.getElementById('totalPeserta').textContent = filteredData.length;
+            
+            if (filteredData.length > 0) {
+                const totalScore = filteredData.reduce((sum, user) => sum + user.score, 0);
+                const avgScore = Math.round(totalScore / filteredData.length);
+                const maxScore = Math.max(...filteredData.map(user => user.score));
+                const minScore = Math.min(...filteredData.map(user => user.score));
+                
+                document.getElementById('nilaiRataRata').textContent = avgScore;
+                document.getElementById('nilaiTertinggi').textContent = maxScore;
+                document.getElementById('nilaiTerendah').textContent = minScore;
+                
+                // Create chart
+                createRekapChart(filteredData);
+            } else {
+                document.getElementById('nilaiRataRata').textContent = '0';
+                document.getElementById('nilaiTertinggi').textContent = '0';
+                document.getElementById('nilaiTerendah').textContent = '0';
+                
+                // Clear chart
+                const ctx = document.getElementById('rekapChart').getContext('2d');
+                if (window.rekapChartInstance) {
+                    window.rekapChartInstance.destroy();
+                }
+                window.rekapChartInstance = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['0-20', '21-40', '41-60', '61-80', '81-100'],
+                        datasets: [{
+                            label: 'Jumlah Siswa',
+                            data: [0, 0, 0, 0, 0],
+                            backgroundColor: [
+                                '#f44336',
+                                '#ff9800',
+                                '#ffeb3b',
+                                '#4caf50',
+                                '#7b1fa2'
+                            ],
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    stepSize: 1
+                                }
+                            }
+                        },
+                        plugins: {
+                            title: {
+                                display: true,
+                                text: 'Distribusi Nilai Siswa',
+                                font: {
+                                    size: 16
+                                }
+                            },
+                            legend: {
+                                display: false
+                            }
+                        }
+                    }
+                });
+            }
+            
+            // Update table
+            const tableBody = document.getElementById('rekapTableBody');
+            
+            if (filteredData.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="text-center py-8 text-gray-500">Belum ada data rekap. Silakan selesaikan quiz terlebih dahulu.</td>
+                    </tr>
+                `;
+                document.getElementById('rekapPagination').innerHTML = '';
+            } else {
+                updateRekapTable(filteredData, 1);
+            }
+        }
+        
+        function createRekapChart(data) {
+            // Group data by score ranges
+            const scoreRanges = {
+                '0-20': 0,
+                '21-40': 0,
+                '41-60': 0,
+                '61-80': 0,
+                '81-100': 0
+            };
+            
+            data.forEach(user => {
+                if (user.score <= 20) scoreRanges['0-20']++;
+                else if (user.score <= 40) scoreRanges['21-40']++;
+                else if (user.score <= 60) scoreRanges['41-60']++;
+                else if (user.score <= 80) scoreRanges['61-80']++;
+                else scoreRanges['81-100']++;
+            });
+            
+            const ctx = document.getElementById('rekapChart').getContext('2d');
+            
+            // Destroy previous chart if exists
+            if (window.rekapChartInstance) {
+                window.rekapChartInstance.destroy();
+            }
+            
+            window.rekapChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(scoreRanges),
+                    datasets: [{
+                        label: 'Jumlah Siswa',
+                        data: Object.values(scoreRanges),
+                        backgroundColor: [
+                            '#f44336',
+                            '#ff9800',
+                            '#ffeb3b',
+                            '#4caf50',
+                            '#7b1fa2'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                stepSize: 1
+                            }
+                        }
+                    },
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Distribusi Nilai Siswa',
+                            font: {
+                                size: 16
+                            }
+                        },
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+        
+        function updateRekapTable(data, page) {
+            const itemsPerPage = 5;
+            const startIndex = (page - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const paginatedData = data.slice(startIndex, endIndex);
+            
+            const tableBody = document.getElementById('rekapTableBody');
+            tableBody.innerHTML = '';
+            
+            paginatedData.forEach((user, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${startIndex + index + 1}</td>
+                    <td>${user.name}</td>
+                    <td>${user.school}</td>
+                    <td>${user.score}/100</td>
+                    <td>${user.date}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            // Update pagination
+            const totalPages = Math.ceil(data.length / itemsPerPage);
+            const paginationElement = document.getElementById('rekapPagination');
+            paginationElement.innerHTML = '';
+            
+            if (totalPages > 1) {
+                // Previous button
+                const prevButton = document.createElement('button');
+                prevButton.classList.add('pagination-btn');
+                prevButton.textContent = '«';
+                prevButton.disabled = page === 1;
+                if (page !== 1) {
+                    prevButton.addEventListener('click', () => updateRekapTable(data, page - 1));
+                }
+                paginationElement.appendChild(prevButton);
+                
+                // Page buttons
+                for (let i = 1; i <= totalPages; i++) {
+                    const pageButton = document.createElement('button');
+                    pageButton.classList.add('pagination-btn');
+                    if (i === page) {
+                        pageButton.classList.add('active');
+                    }
+                    pageButton.textContent = i;
+                    pageButton.addEventListener('click', () => updateRekapTable(data, i));
+                    paginationElement.appendChild(pageButton);
+                }
+                
+                // Next button
+                const nextButton = document.createElement('button');
+                nextButton.classList.add('pagination-btn');
+                nextButton.textContent = '»';
+                nextButton.disabled = page === totalPages;
+                if (page !== totalPages) {
+                    nextButton.addEventListener('click', () => updateRekapTable(data, page + 1));
+                }
+                paginationElement.appendChild(nextButton);
+            }
+        }
+        
+        // Export functions
+        function updateExport() {
+            const filterValue = document.getElementById('filterSekolahExport').value;
+            let filteredData = userData;
+            
+            if (filterValue !== 'semua') {
+                filteredData = userData.filter(user => user.school === filterValue);
+            }
+            
+            // Update table
+            const tableBody = document.getElementById('exportTableBody');
+            
+            if (filteredData.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="text-center py-8 text-gray-500">Belum ada data untuk diekspor. Silakan selesaikan quiz terlebih dahulu.</td>
+                    </tr>
+                `;
+            } else {
+                tableBody.innerHTML = '';
+                filteredData.forEach((user, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${user.name}</td>
+                        <td>${user.school}</td>
+                        <td>${user.score}/100</td>
+                        <td>${user.date}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            }
+        }
+        
+        function exportToExcel() {
+            const filterValue = document.getElementById('filterSekolahExport').value;
+            let filteredData = userData;
+            
+            if (filterValue !== 'semua') {
+                filteredData = userData.filter(user => user.school === filterValue);
+            }
+            
+            if (filteredData.length === 0) {
+                alert('Tidak ada data untuk diekspor. Silakan selesaikan quiz terlebih dahulu.');
+                return;
+            }
+            
+            // Prepare data for export
+            const exportData = filteredData.map((user, index) => ({
+                'No': index + 1,
+                'Nama Siswa': user.name,
+                'Sekolah': user.school,
+                'Nilai': user.score,
+                'Tanggal': user.date
+            }));
+            
+            // Create worksheet
+            const ws = XLSX.utils.json_to_sheet(exportData);
+            
+            // Create workbook
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'Nilai Siswa');
+            
+            // Generate Excel file
+            const fileName = filterValue === 'semua' ? 'Rekap_Nilai_Semua_Sekolah.xlsx' : `Rekap_Nilai_${filterValue}.xlsx`;
+            XLSX.writeFile(wb, fileName);
+        }
+        
+        // Visual effects
+        function createConfetti() {
+            const confettiContainer = document.getElementById('quizResult');
+            const colors = ['#f44336', '#e91e63', '#9c27b0', '#673ab7', '#3f51b5', '#2196f3', '#03a9f4', '#00bcd4', '#009688', '#4caf50', '#8bc34a', '#cddc39', '#ffeb3b', '#ffc107', '#ff9800', '#ff5722'];
+            
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDelay = Math.random() * 3 + 's';
+                confetti.style.animationDuration = Math.random() * 2 + 2 + 's';
+                confettiContainer.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'968eaf3332479f8c',t:'MTc1NDE0OTMzOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
